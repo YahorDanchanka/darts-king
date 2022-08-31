@@ -1,23 +1,53 @@
 <template>
-  <q-page class="page">
-    <header class="page__header">
-      <q-btn
-        class="button"
-        color="button-background-color"
-        label="Back"
-        size="0.875rem"
-        padding="0.1875em 1.65625em"
-        :to="{ name: 'game' }"
-      />
-    </header>
-    <div class="dartboard">
-      <img src="~assets/images/dartboard.png" alt="Dartboard" />
+  <q-page class="page row column justify-between">
+    <div class="page__wrapper">
+      <header class="page__header">
+        <q-btn
+          class="button"
+          color="button-background-color"
+          label="Back"
+          size="0.875rem"
+          padding="0.1875em 1.65625em"
+          :to="{ name: 'menu' }"
+        />
+      </header>
+      <div class="dartboard">
+        <img src="~assets/images/dartboard.png" alt="Dartboard" />
+        <img
+          ref="dart"
+          class="dartboard__dart"
+          src="~assets/images/red-dart.png"
+          alt="Red dart"
+        />
+      </div>
     </div>
-    <div class="dart">
-      <img src="~assets/images/red-dart.png" alt="Red dart" />
-    </div>
+    <AppFooter @throw="startAnimation" />
   </q-page>
 </template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { randomInteger } from 'src/helpers'
+import AppFooter from 'components/AppFooter.vue'
+
+const dart = ref<HTMLElement>()
+
+function startAnimation(position: number) {
+  document.documentElement.style.setProperty(
+    '--dart-position-x',
+    randomInteger(0, 100) + '%'
+  )
+  document.documentElement.style.setProperty(
+    '--dart-position-y',
+    randomInteger(0, 100) + '%'
+  )
+  dart.value?.classList.add('dartboard__dart_animated')
+}
+
+function resetAnimation() {
+  dart.value?.classList.remove('dartboard__dart_animated')
+}
+</script>
 
 <style lang="sass" scoped>
 .page
@@ -29,7 +59,26 @@
 .dartboard
   max-width: 310px
   margin: 0 auto 72px auto
+  position: relative
+  line-height: 0
+  align-self: flex-start
 
-.dart
-  text-align: center
+.dartboard__dart
+  position: absolute
+  left: 50%
+  bottom: -15%
+  margin-left: -70px
+  margin-bottom: -161px
+  z-index: 5
+
+.dartboard__dart_animated
+  animation: throwDart 0.5s ease 0s 1 normal forwards
+
+@keyframes throwDart
+  40%
+    transform: scale(1.4)
+
+  to
+    left: var(--dart-position-x)
+    bottom: var(--dart-position-y)
 </style>
