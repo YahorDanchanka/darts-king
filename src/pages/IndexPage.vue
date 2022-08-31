@@ -19,6 +19,7 @@
         label="Start"
         size="2rem"
         padding="0.1875em 1.65625em"
+        :to="{ name: 'game' }"
       />
       <q-btn
         class="button full-width"
