@@ -11,7 +11,7 @@
           :to="{ name: 'menu' }"
         />
       </header>
-      <div class="dartboard">
+      <div ref="dartboard" class="dartboard">
         <img src="~assets/images/dartboard.png" alt="Dartboard" />
         <img
           ref="dart"
@@ -30,9 +30,12 @@ import { ref } from 'vue'
 import { randomInteger } from 'src/helpers'
 import AppFooter from 'components/AppFooter.vue'
 
+const dartboard = ref<HTMLElement>()
 const dart = ref<HTMLElement>()
 
 function startAnimation(position: number) {
+  if (!dart.value) return
+
   document.documentElement.style.setProperty(
     '--dart-position-x',
     randomInteger(0, 100) + '%'
@@ -41,7 +44,22 @@ function startAnimation(position: number) {
     '--dart-position-y',
     randomInteger(0, 100) + '%'
   )
-  dart.value?.classList.add('dartboard__dart_animated')
+  dart.value!.classList.add('dartboard__dart_animated')
+
+  setTimeout(() => {
+    /** Create a dart clone */
+    const clonedDart = dart.value!.cloneNode() as HTMLElement
+    clonedDart.classList.remove('dartboard__dart_animated')
+    clonedDart.style.left = getComputedStyle(dart.value!).getPropertyValue(
+      'left'
+    )
+    clonedDart.style.bottom = getComputedStyle(dart.value!).getPropertyValue(
+      'bottom'
+    )
+    dartboard.value!.insertAdjacentElement('beforeend', clonedDart)
+
+    resetAnimation()
+  }, 500)
 }
 
 function resetAnimation() {
