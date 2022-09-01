@@ -1,6 +1,10 @@
 <template>
   <footer class="footer">
-    <AppProgress class="footer__progress" v-model="position" />
+    <AppProgress
+      class="footer__progress"
+      v-model="position"
+      :is-running="isProgressRunning"
+    />
     <div class="footer__wrapper">
       <AppBalance class="footer__balance" />
       <q-btn
@@ -22,6 +26,7 @@ import AppNextDarts from 'components/AppNextDarts.vue'
 import AppBalance from 'components/AppBalance.vue'
 import AppProgress from 'components/AppProgress.vue'
 
+defineProps<{ isProgressRunning: boolean }>()
 const emit = defineEmits(['throw'])
 
 const position = ref(50)

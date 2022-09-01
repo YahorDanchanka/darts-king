@@ -8,14 +8,14 @@
 import { onMounted, ref, watch } from 'vue'
 import { useIndeterminate } from 'src/composables/useIndeterminate'
 
-const props = defineProps<{ modelValue: number }>()
+const props = defineProps<{ modelValue: number; isRunning: boolean }>()
 const emit = defineEmits(['update:modelValue'])
 
 const pointer = ref<HTMLElement>()
-const { position } = useIndeterminate(0, 100, props.modelValue)
+const { position } = useIndeterminate(0, 100, props.modelValue, 10)
 
 function updatePosition(): void {
-  if (!pointer.value) return
+  if (!pointer.value || !props.isRunning) return
   pointer.value.style.left = position.value + '%'
   emit('update:modelValue', position.value)
 }

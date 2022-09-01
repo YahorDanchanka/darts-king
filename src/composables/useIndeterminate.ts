@@ -1,4 +1,4 @@
-import { ref } from 'vue'
+import { onUnmounted, ref } from 'vue'
 
 export function useIndeterminate(
   min: number = 0,
@@ -9,7 +9,7 @@ export function useIndeterminate(
   const rightwardDirection = ref(true)
   const position = ref(currentPosition)
 
-  setInterval(() => {
+  const interval = setInterval(() => {
     if (position.value >= max) {
       rightwardDirection.value = false
     }
@@ -24,6 +24,10 @@ export function useIndeterminate(
       position.value--
     }
   }, delay)
+
+  onUnmounted(() => {
+    clearInterval(interval)
+  })
 
   return { rightwardDirection, position }
 }

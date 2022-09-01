@@ -14,7 +14,7 @@
       <div ref="dartboard" class="dartboard">
         <div
           class="dartboard__line dartboard__line_horizontal"
-          :style="{ top: `${horizontalLinePosition}%` }"
+          :style="{ bottom: `${horizontalLinePosition}%` }"
         ></div>
         <div
           class="dartboard__line dartboard__line_vertical"
@@ -29,30 +29,65 @@
         />
       </div>
     </div>
-    <AppFooter @throw="startAnimation" />
+    <AppFooter
+      :is-progress-running="isProgressRunning"
+      @throw="startAnimation"
+    />
   </q-page>
 </template>
 
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { randomInteger } from 'src/helpers'
+import { GameAction } from 'src/types'
 import AppFooter from 'components/AppFooter.vue'
+import { Indeterminate } from 'src/services/Indeterminate'
 
 const dartboard = ref<HTMLElement>()
 const dart = ref<HTMLElement>()
 const horizontalLinePosition = ref(0)
 const verticalLinePosition = ref(0)
+const animationFrame = ref(-1)
+const isProgressRunning = ref(false)
 
-function startAnimation(position: number) {
+const horizontalLineIndeterminate = new Indeterminate((position: number) => {
+  horizontalLinePosition.value = position
+}, false)
+
+const verticalLineIndeterminate = new Indeterminate((position: number) => {
+  verticalLinePosition.value = position
+})
+
+function startAnimation() {
+  animationFrame.value++
+
+  if (animationFrame.value === 3) {
+    animationFrame.value = GameAction.X
+  }
+
+  if (animationFrame.value < GameAction.FORCE) {
+    if (animationFrame.value === GameAction.X) {
+      verticalLineIndeterminate.remove()
+      horizontalLineIndeterminate.run()
+    }
+
+    if (animationFrame.value === GameAction.Y) {
+      horizontalLineIndeterminate.remove()
+      isProgressRunning.value = true
+    }
+
+    return
+  }
+
   if (!dart.value) return
 
   document.documentElement.style.setProperty(
     '--dart-position-x',
-    randomInteger(0, 100) + '%'
+    verticalLinePosition.value + '%'
   )
   document.documentElement.style.setProperty(
     '--dart-position-y',
-    randomInteger(0, 100) + '%'
+    horizontalLinePosition.value + '%'
   )
   dart.value!.classList.add('dartboard__dart_animated')
 
@@ -73,6 +108,8 @@ function startAnimation(position: number) {
 }
 
 function resetAnimation() {
+  isProgressRunning.value = false
+  verticalLineIndeterminate.run()
   dart.value?.classList.remove('dartboard__dart_animated')
 }
 </script>
@@ -109,7 +146,7 @@ function resetAnimation() {
 .dartboard__line_horizontal
   width: 100%
   height: 3px
-  top: 0
+  bottom: 0
 
 .dartboard__line_vertical
   width: 3px
