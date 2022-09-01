@@ -5,27 +5,42 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref, watch } from 'vue'
-import { useIndeterminate } from 'src/composables/useIndeterminate'
+import { computed, ref, watch } from 'vue'
+import { Indeterminate } from 'src/services/Indeterminate'
 
-const props = defineProps<{ modelValue: number; isRunning: boolean }>()
+const props = defineProps<{ modelValue: number; isProgressRunning: boolean }>()
 const emit = defineEmits(['update:modelValue'])
 
 const pointer = ref<HTMLElement>()
-const { position } = useIndeterminate(0, 100, props.modelValue, 10)
+const position = ref(props.modelValue)
+
+const isProgressRunning = computed(() => props.isProgressRunning)
+
+const positionIndeterminate = new Indeterminate((value: number) => {
+  position.value = value
+}, isProgressRunning.value)
 
 function updatePosition(): void {
-  if (!pointer.value || !props.isRunning) return
+  if (!pointer.value) return
+
   pointer.value.style.left = position.value + '%'
   emit('update:modelValue', position.value)
 }
 
-onMounted(() => {
-  updatePosition()
-})
+watch(
+  position,
+  () => {
+    updatePosition()
+  },
+  { immediate: true }
+)
 
-watch(position, () => {
-  updatePosition()
+watch(isProgressRunning, (value) => {
+  if (value) {
+    positionIndeterminate.run()
+  } else {
+    positionIndeterminate.remove()
+  }
 })
 </script>
 

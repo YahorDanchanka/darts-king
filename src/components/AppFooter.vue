@@ -3,7 +3,7 @@
     <AppProgress
       class="footer__progress"
       v-model="position"
-      :is-running="isProgressRunning"
+      :is-progress-running="isProgressRunning"
     />
     <div class="footer__wrapper">
       <AppBalance class="footer__balance" />

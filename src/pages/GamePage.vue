@@ -38,7 +38,6 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { randomInteger } from 'src/helpers'
 import { GameAction } from 'src/types'
 import AppFooter from 'components/AppFooter.vue'
 import { Indeterminate } from 'src/services/Indeterminate'
@@ -90,6 +89,7 @@ function startAnimation() {
     horizontalLinePosition.value + '%'
   )
   dart.value!.classList.add('dartboard__dart_animated')
+  isProgressRunning.value = false
 
   setTimeout(() => {
     /** Create a dart clone */
@@ -108,7 +108,6 @@ function startAnimation() {
 }
 
 function resetAnimation() {
-  isProgressRunning.value = false
   verticalLineIndeterminate.run()
   dart.value?.classList.remove('dartboard__dart_animated')
 }
