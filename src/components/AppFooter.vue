@@ -50,6 +50,6 @@ function onClick() {
   border-radius: 0.7291em
 
 .footer__next-darts, .footer__balance
-  width: 88px
+  width: 100px
   text-align: center
 </style>

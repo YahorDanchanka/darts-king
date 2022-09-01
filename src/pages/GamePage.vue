@@ -41,6 +41,9 @@ import { computed, ref } from 'vue'
 import { GameAction } from 'src/types'
 import AppFooter from 'components/AppFooter.vue'
 import { Indeterminate } from 'src/services/Indeterminate'
+import { useStore } from 'stores/main'
+
+const store = useStore()
 
 const dartboard = ref<HTMLElement>()
 const dart = ref<HTMLElement>()
@@ -115,6 +118,7 @@ function startAnimation() {
 }
 
 function resetAnimation() {
+  store.balance += winRate.value === 0 ? 2000 : Math.round(2000 / winRate.value)
   verticalLineIndeterminate.run()
   dart.value?.classList.remove('dartboard__dart_animated')
 }
