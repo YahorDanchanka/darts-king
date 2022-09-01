@@ -37,7 +37,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { GameAction } from 'src/types'
 import AppFooter from 'components/AppFooter.vue'
 import { Indeterminate } from 'src/services/Indeterminate'
@@ -48,6 +48,13 @@ const horizontalLinePosition = ref(0)
 const verticalLinePosition = ref(0)
 const animationFrame = ref(-1)
 const isProgressRunning = ref(false)
+
+/** Расстояние от центра (чем меньше расстояние, тем лучше) */
+const winRate = computed<number>(
+  () =>
+    Math.abs(verticalLinePosition.value - 50) +
+    Math.abs(horizontalLinePosition.value - 50)
+)
 
 const horizontalLineIndeterminate = new Indeterminate((position: number) => {
   horizontalLinePosition.value = position
