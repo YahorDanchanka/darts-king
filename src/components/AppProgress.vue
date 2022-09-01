@@ -1,7 +1,6 @@
 <template>
   <div class="progress">
     <div ref="pointer" class="progress__pointer"></div>
-    {{ position }}
   </div>
 </template>
 
