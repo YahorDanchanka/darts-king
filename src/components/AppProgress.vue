@@ -1,41 +1,25 @@
 <template>
   <div class="progress">
     <div ref="pointer" class="progress__pointer"></div>
+    {{ position }}
   </div>
 </template>
 
 <script lang="ts" setup>
 import { onMounted, ref, watch } from 'vue'
+import { useIndeterminate } from 'src/composables/useIndeterminate'
 
 const props = defineProps<{ modelValue: number }>()
 const emit = defineEmits(['update:modelValue'])
 
-const position = ref(props.modelValue)
 const pointer = ref<HTMLElement>()
+const { position } = useIndeterminate(0, 100, props.modelValue)
 
 function updatePosition(): void {
   if (!pointer.value) return
   pointer.value.style.left = position.value + '%'
   emit('update:modelValue', position.value)
 }
-
-let right = true
-
-setInterval(() => {
-  if (position.value === 100) {
-    right = false
-  }
-
-  if (position.value === 0) {
-    right = true
-  }
-
-  if (right) {
-    position.value++
-  } else {
-    position.value--
-  }
-}, 10)
 
 onMounted(() => {
   updatePosition()

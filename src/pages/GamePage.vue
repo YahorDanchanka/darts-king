@@ -1,5 +1,5 @@
 <template>
-  <q-page class="page row column justify-between">
+  <q-page class="page row column justify-between overflow-hidden-x">
     <div class="page__wrapper">
       <header class="page__header">
         <q-btn
@@ -12,6 +12,14 @@
         />
       </header>
       <div ref="dartboard" class="dartboard">
+        <div
+          class="dartboard__line dartboard__line_horizontal"
+          :style="{ top: `${horizontalLinePosition}%` }"
+        ></div>
+        <div
+          class="dartboard__line dartboard__line_vertical"
+          :style="{ left: `${verticalLinePosition}%` }"
+        ></div>
         <img src="~assets/images/dartboard.png" alt="Dartboard" />
         <img
           ref="dart"
@@ -32,6 +40,8 @@ import AppFooter from 'components/AppFooter.vue'
 
 const dartboard = ref<HTMLElement>()
 const dart = ref<HTMLElement>()
+const horizontalLinePosition = ref(0)
+const verticalLinePosition = ref(0)
 
 function startAnimation(position: number) {
   if (!dart.value) return
@@ -91,6 +101,20 @@ function resetAnimation() {
 
 .dartboard__dart_animated
   animation: throwDart 0.5s ease 0s 1 normal forwards
+
+.dartboard__line
+  position: absolute
+  background-color: rgba(190, 80, 120, 0.5)
+
+.dartboard__line_horizontal
+  width: 100%
+  height: 3px
+  top: 0
+
+.dartboard__line_vertical
+  width: 3px
+  height: 100%
+  left: 0
 
 @keyframes throwDart
   40%
