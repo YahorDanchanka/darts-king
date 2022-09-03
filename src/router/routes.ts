@@ -15,6 +15,11 @@ const routes: RouteRecordRaw[] = [
         name: 'game',
         component: () => import('pages/GamePage.vue'),
       },
+      {
+        path: 'skins',
+        name: 'skins',
+        component: () => import('pages/SkinsPage.vue'),
+      },
     ],
   },
 
