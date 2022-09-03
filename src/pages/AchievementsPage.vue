@@ -27,36 +27,23 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
+          <tr v-for="achievement in achievements" :key="achievement.name">
             <td>
-              <em>Get into the top ten</em>
+              <em :class="{ 'text-line-through': achievement.done }">{{
+                achievement.name
+              }}</em>
             </td>
             <td class="text-center">
-              <img src="~assets/images/achievement-dart.png" alt="Dart" />
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <em>Miss 5 times</em>
-            </td>
-            <td class="text-center">
-              <BaseBalance>100</BaseBalance>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <em>Earn 2000 points</em>
-            </td>
-            <td class="text-center">
-              <BaseBalance>150</BaseBalance>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <em>Buy a new skin</em>
-            </td>
-            <td class="text-center">
-              <BaseBalance>150</BaseBalance>
+              <img
+                src="~assets/images/achievement-dart.png"
+                alt="Dart"
+                v-if="typeof achievement.prize !== 'number'"
+              />
+              <BaseBalance
+                :class="{ 'text-line-through': achievement.done }"
+                v-else
+                >{{ achievement.prize }}</BaseBalance
+              >
             </td>
           </tr>
         </tbody>
@@ -66,9 +53,15 @@
 </template>
 
 <script lang="ts" setup>
+import { computed } from 'vue'
+import { useAchievementStore } from 'stores/achievement'
 import AppBalance from 'components/AppBalance'
 import BaseSection from 'components/BaseSection.vue'
 import BaseBalance from 'components/BaseBalance.vue'
+
+const achievementStore = useAchievementStore()
+
+const achievements = computed(() => achievementStore.achievements)
 </script>
 
 <style lang="sass" scoped>
@@ -97,4 +90,7 @@ tr
 
 td
   padding: 5px 0
+
+.text-line-through
+  text-decoration: line-through
 </style>
