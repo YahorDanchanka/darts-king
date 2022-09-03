@@ -154,6 +154,7 @@ function startAnimation(button: QBtn) {
   )
   dart.value!.classList.add('dartboard__dart_animated')
   isProgressRunning.value = false
+  store.balance += winRate.value === 0 ? 2000 : Math.round(2000 / winRate.value)
 
   setTimeout(() => {
     /** Create a dart clone */
@@ -173,21 +174,21 @@ function startAnimation(button: QBtn) {
 }
 
 function resetAnimation() {
-  store.balance += winRate.value === 0 ? 2000 : Math.round(2000 / winRate.value)
   verticalLineIndeterminate.run()
   dart.value?.classList.remove('dartboard__dart_animated')
+  showGameOverModal()
+}
+
+function showGameOverModal() {
+  if (dartsCount.value === 5) {
+    showModal.value = true
+  }
 }
 
 /** Set a score */
 watch(balanceDifference, () => {
   if (balanceDifference.value > store.score) {
     store.score = balanceDifference.value
-  }
-})
-
-watch(dartsCount, (value) => {
-  if (value === 5) {
-    showModal.value = true
   }
 })
 
