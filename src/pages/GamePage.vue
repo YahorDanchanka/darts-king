@@ -24,8 +24,8 @@
         <img
           ref="dart"
           class="dartboard__dart"
-          src="~assets/images/red-dart.png"
           alt="Red dart"
+          :src="skins[0].url"
         />
       </div>
     </div>
@@ -87,8 +87,10 @@ import BaseSection from 'components/BaseSection.vue'
 import BaseBalance from 'components/BaseBalance.vue'
 import { useRouter } from 'vue-router'
 import { QBtn } from 'quasar'
+import { useSkinStore } from 'stores/skin'
 
 const store = useStore()
+const skinStore = useSkinStore()
 const router = useRouter()
 
 const dartboard = ref<HTMLElement>()
@@ -109,6 +111,7 @@ const winRate = computed<number>(
 )
 const score = computed(() => store.score)
 const balanceDifference = computed(() => store.balance - startedBalance.value)
+const skins = computed(() => skinStore.skins)
 
 const horizontalLineIndeterminate = new Indeterminate((position: number) => {
   horizontalLinePosition.value = position
@@ -176,6 +179,12 @@ function startAnimation(button: QBtn) {
 function resetAnimation() {
   verticalLineIndeterminate.run()
   dart.value?.classList.remove('dartboard__dart_animated')
+  // dart.value?.setAttribute('src', skins.value[dartsCount.value].url)
+
+  if (dartsCount.value < 5) {
+    dart.value?.setAttribute('src', skins.value[dartsCount.value].url)
+  }
+
   showGameOverModal()
 }
 
@@ -221,6 +230,8 @@ watch(showModal, () => {
   margin-left: -70px
   margin-bottom: -161px
   z-index: 5
+  width: 154px
+  height: 161px
 
 .dartboard__dart_animated
   animation: throwDart 0.5s ease 0s 1 normal forwards

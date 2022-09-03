@@ -2,31 +2,22 @@
   <div class="next-darts">
     <img
       class="next-darts__item"
-      src="~assets/images/red-dart-mini.png"
-      alt="Red dart"
-    />
-    <img
-      class="next-darts__item"
-      src="~assets/images/red-dart-mini.png"
-      alt="Red dart"
-    />
-    <img
-      class="next-darts__item"
-      src="~assets/images/blue-dart-mini.png"
-      alt="Blue dart"
-    />
-    <img
-      class="next-darts__item"
-      src="~assets/images/red-dart-mini.png"
-      alt="Red dart"
-    />
-    <img
-      class="next-darts__item"
-      src="~assets/images/blue-dart-mini.png"
-      alt="Blue dart"
+      alt="Dart"
+      v-for="skin in skins"
+      :key="skin.name"
+      :src="skin.url"
     />
   </div>
 </template>
+
+<script lang="ts" setup>
+import { computed } from 'vue'
+import { useSkinStore } from 'stores/skin'
+
+const skinStore = useSkinStore()
+
+const skins = computed(() => skinStore.skins)
+</script>
 
 <style lang="sass" scoped>
 .next-darts
@@ -35,6 +26,7 @@
 .next-darts__item
   width: 24px
   margin-left: -10px
+  transform: rotate(180deg)
 
   &:first-child
     margin-left: 0
