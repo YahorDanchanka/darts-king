@@ -33,17 +33,62 @@
       :is-progress-running="isProgressRunning"
       @throw="startAnimation"
     />
+    <vue-final-modal
+      v-model="showModal"
+      classes="modal-container"
+      content-class="modal-content"
+    >
+      <BaseSection>
+        <div class="section__title text-center">Game over</div>
+        <table class="table text-center">
+          <thead>
+            <tr>
+              <th class="table__header">Achievement</th>
+              <th class="table__header">Get into the top ten</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Score</td>
+              <td>{{ score }}</td>
+            </tr>
+            <tr>
+              <td>Win</td>
+              <td>
+                + <BaseBalance>{{ balanceDifference }}</BaseBalance>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="text-center" style="margin-bottom: 7px">
+          <q-btn
+            class="button"
+            color="button-background-color"
+            label="Next"
+            size="1.5rem"
+            padding="0.1875em 1.65625em"
+            style="border-radius: 0.7291em; margin: 0 auto"
+            @click="showModal = false"
+          />
+        </div>
+      </BaseSection>
+    </vue-final-modal>
   </q-page>
 </template>
 
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { GameAction } from 'src/types'
 import AppFooter from 'components/AppFooter.vue'
 import { Indeterminate } from 'src/services/Indeterminate'
 import { useStore } from 'stores/main'
+import { VueFinalModal } from 'vue-final-modal'
+import BaseSection from 'components/BaseSection.vue'
+import BaseBalance from 'components/BaseBalance.vue'
+import { useRouter } from 'vue-router'
 
 const store = useStore()
+const router = useRouter()
 
 const dartboard = ref<HTMLElement>()
 const dart = ref<HTMLElement>()
@@ -51,6 +96,9 @@ const horizontalLinePosition = ref(0)
 const verticalLinePosition = ref(0)
 const animationFrame = ref(-1)
 const isProgressRunning = ref(false)
+const dartsCount = ref(0)
+const showModal = ref(false)
+const startedBalance = ref(store.balance)
 
 /** Расстояние от центра (чем меньше расстояние, тем лучше) */
 const winRate = computed<number>(
@@ -58,6 +106,8 @@ const winRate = computed<number>(
     Math.abs(verticalLinePosition.value - 50) +
     Math.abs(horizontalLinePosition.value - 50)
 )
+const score = computed(() => store.score)
+const balanceDifference = computed(() => store.balance - startedBalance.value)
 
 const horizontalLineIndeterminate = new Indeterminate((position: number) => {
   horizontalLinePosition.value = position
@@ -89,6 +139,8 @@ function startAnimation() {
   }
 
   if (!dart.value) return
+
+  dartsCount.value++
 
   document.documentElement.style.setProperty(
     '--dart-position-x',
@@ -122,6 +174,26 @@ function resetAnimation() {
   verticalLineIndeterminate.run()
   dart.value?.classList.remove('dartboard__dart_animated')
 }
+
+/** Set a score */
+watch(balanceDifference, () => {
+  if (balanceDifference.value > store.score) {
+    store.score = balanceDifference.value
+  }
+})
+
+watch(dartsCount, (value) => {
+  if (value === 5) {
+    showModal.value = true
+  }
+})
+
+/** Clear a game scene */
+watch(showModal, () => {
+  if (showModal.value === false) {
+    router.go(0)
+  }
+})
 </script>
 
 <style lang="sass" scoped>
@@ -170,4 +242,21 @@ function resetAnimation() {
   to
     left: var(--dart-position-x)
     bottom: var(--dart-position-y)
+
+:deep(.modal-container)
+  display: flex
+  justify-content: center
+  align-items: center
+
+:deep(.modal-content)
+  width: 500px
+
+.section__title
+  margin-bottom: 28px
+
+.table
+  margin-bottom: 14px
+
+.table td
+  font-size: 1.125rem
 </style>

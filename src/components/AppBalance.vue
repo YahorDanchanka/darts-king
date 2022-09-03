@@ -1,21 +1,15 @@
 <template>
-  <div class="balance">
+  <BaseBalance>
     {{ balance }}
-    <img src="~assets/images/diamond.png" alt="Diamond" />
-  </div>
+  </BaseBalance>
 </template>
 
 <script lang="ts" setup>
 import { computed } from 'vue'
 import { useStore } from 'stores/main'
+import BaseBalance from 'components/BaseBalance.vue'
 
 const store = useStore()
 
 const balance = computed(() => store.balance)
 </script>
-
-<style lang="sass" scoped>
-.balance
-  color: white
-  font-size: 1.125rem
-</style>
