@@ -8,6 +8,7 @@
     <div class="footer__wrapper">
       <AppBalance class="footer__balance" />
       <q-btn
+        ref="button"
         class="footer__button button"
         color="button-background-color"
         label="Go"
@@ -29,10 +30,11 @@ import AppProgress from 'components/AppProgress.vue'
 defineProps<{ isProgressRunning: boolean }>()
 const emit = defineEmits(['throw'])
 
+const button = ref()
 const position = ref(50)
 
 function onClick() {
-  emit('throw', position.value)
+  emit('throw', button.value, position.value)
 }
 </script>
 

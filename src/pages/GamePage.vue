@@ -86,6 +86,7 @@ import { VueFinalModal } from 'vue-final-modal'
 import BaseSection from 'components/BaseSection.vue'
 import BaseBalance from 'components/BaseBalance.vue'
 import { useRouter } from 'vue-router'
+import { QBtn } from 'quasar'
 
 const store = useStore()
 const router = useRouter()
@@ -117,7 +118,7 @@ const verticalLineIndeterminate = new Indeterminate((position: number) => {
   verticalLinePosition.value = position
 })
 
-function startAnimation() {
+function startAnimation(button: QBtn) {
   animationFrame.value++
 
   if (animationFrame.value === 3) {
@@ -140,6 +141,7 @@ function startAnimation() {
 
   if (!dart.value) return
 
+  button.$el.setAttribute('disabled', 'true')
   dartsCount.value++
 
   document.documentElement.style.setProperty(
@@ -166,6 +168,7 @@ function startAnimation() {
     dartboard.value!.insertAdjacentElement('beforeend', clonedDart)
 
     resetAnimation()
+    button.$el.removeAttribute('disabled')
   }, 500)
 }
 
