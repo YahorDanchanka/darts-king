@@ -5,7 +5,7 @@
     </div>
     <div
       class="row justify-between items-center"
-      style="z-index: 1; position: relative"
+      style="z-index: 1; position: relative; margin-bottom: 22px"
     >
       <q-btn
         class="button"
@@ -78,9 +78,6 @@ import BaseBalance from 'components/BaseBalance.vue'
 
 .page__balance
   margin-bottom: 29px
-
-.button
-  margin-bottom: 22px
 
   &:last-child
     margin-bottom: 0
