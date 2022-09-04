@@ -1,6 +1,6 @@
 <template>
   <q-page class="page row column justify-between overflow-hidden-x">
-    <div class="page__wrapper">
+    <div class="page__wrapper full-width">
       <header class="page__header">
         <q-btn
           class="button"
@@ -32,6 +32,7 @@
     <AppFooter
       :is-progress-running="isProgressRunning"
       @throw="startAnimation"
+      class="full-width"
     />
     <vue-final-modal
       v-model="showModal"
@@ -190,7 +191,6 @@ function startAnimation(button: QBtn) {
 function resetAnimation() {
   verticalLineIndeterminate.run()
   dart.value?.classList.remove('dartboard__dart_animated')
-  // dart.value?.setAttribute('src', skins.value[dartsCount.value].url)
 
   if (dartsCount.value < 5) {
     dart.value?.setAttribute('src', skins.value[dartsCount.value].url)
@@ -207,11 +207,10 @@ function showGameOverModal() {
 
 /** Score zone - the zone where the hit counts */
 function getScoreZoneRadius(): number {
-  // const size: number =
-  //   parseInt(getComputedStyle(dartboard.value).getPropertyValue('width')) -
-  //   31 * 2
-  // return size / 2
-  return 124
+  const size: number =
+    parseInt(getComputedStyle(dartboard.value).getPropertyValue('width')) -
+    31 * 2
+  return size / 2
 }
 
 /** Set a score */
@@ -238,6 +237,7 @@ watch(showModal, () => {
 
 .dartboard
   max-width: 310px
+  width: 100%
   margin: 0 auto 72px auto
   position: relative
   line-height: 0
@@ -284,7 +284,9 @@ watch(showModal, () => {
   align-items: center
 
 :deep(.modal-content)
-  width: 500px
+  max-width: 500px
+  width: 100%
+  padding: 15px
 
 .section__title
   margin-bottom: 28px
