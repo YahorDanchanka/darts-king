@@ -223,7 +223,7 @@ watch(balanceDifference, () => {
 /** Clear a game scene */
 watch(showModal, () => {
   if (showModal.value === false) {
-    router.go(0)
+    router.push({ name: 'menu' })
   }
 })
 </script>
