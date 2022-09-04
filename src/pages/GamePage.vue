@@ -164,7 +164,7 @@ function startAnimation(button: QBtn) {
   )
   dart.value!.classList.add('dartboard__dart_animated')
   isProgressRunning.value = false
-  store.balance += winRate.value === 0 ? 2000 : Math.round(2000 / winRate.value)
+  store.balance += winRate.value === 0 ? 200 : Math.round(200 / winRate.value)
 
   if (!isHit.value) {
     achievementStore.missCount++
