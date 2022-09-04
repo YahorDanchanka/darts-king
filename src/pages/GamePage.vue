@@ -88,12 +88,14 @@ import BaseBalance from 'components/BaseBalance.vue'
 import { useRouter } from 'vue-router'
 import { QBtn } from 'quasar'
 import { useSkinStore } from 'stores/skin'
+import { useAchievementStore } from 'stores/achievement'
 
 const store = useStore()
 const skinStore = useSkinStore()
+const achievementStore = useAchievementStore()
 const router = useRouter()
 
-const dartboard = ref<HTMLElement>()
+const dartboard = ref<HTMLElement>(null)
 const dart = ref<HTMLElement>()
 const horizontalLinePosition = ref(0)
 const verticalLinePosition = ref(0)
@@ -112,6 +114,11 @@ const winRate = computed<number>(
 const score = computed(() => store.score)
 const balanceDifference = computed(() => store.balance - startedBalance.value)
 const skins = computed(() => skinStore.skins)
+const x = computed(() => (310 * verticalLinePosition.value) / 100)
+const y = computed(() => (310 * horizontalLinePosition.value) / 100)
+const isHit = computed(
+  () => (x.value - 155) ** 2 + (y.value - 155) ** 2 <= getScoreZoneRadius() ** 2
+)
 
 const horizontalLineIndeterminate = new Indeterminate((position: number) => {
   horizontalLinePosition.value = position
@@ -159,6 +166,10 @@ function startAnimation(button: QBtn) {
   isProgressRunning.value = false
   store.balance += winRate.value === 0 ? 2000 : Math.round(2000 / winRate.value)
 
+  if (!isHit.value) {
+    achievementStore.missCount++
+  }
+
   setTimeout(() => {
     /** Create a dart clone */
     const clonedDart = dart.value!.cloneNode() as HTMLElement
@@ -192,6 +203,15 @@ function showGameOverModal() {
   if (dartsCount.value === 5) {
     showModal.value = true
   }
+}
+
+/** Score zone - the zone where the hit counts */
+function getScoreZoneRadius(): number {
+  // const size: number =
+  //   parseInt(getComputedStyle(dartboard.value).getPropertyValue('width')) -
+  //   31 * 2
+  // return size / 2
+  return 124
 }
 
 /** Set a score */
