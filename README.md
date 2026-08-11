@@ -1,6 +1,6 @@
 # Darts King (darts-king)
 
-A Quasar Project
+A Quasar Project https://yahordanchanka.github.io/darts-king
 
 ## Install the dependencies
 ```bash
